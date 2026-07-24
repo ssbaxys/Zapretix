@@ -1,0 +1,13 @@
+--new
+
+--filter-tcp=1024-65535
+--ipset=lists/ipset-all.txt
+--ipset-exclude=lists/ipset-exclude.txt
+--ipset-exclude=lists/ipset-exclude-user.txt
+--out-range=-n4
+--payload=all
+--lua-desync=fake:blob=__:repeats=11:tcp_seq=-10000
+--payload=http_req
+--lua-desync=fake:blob=tls_max:repeats=11:tcp_seq=-10000
+--payload=tls_client_hello,http_req
+--lua-desync=multidisorder:pos=1,midsld:tcp_seq=-10000

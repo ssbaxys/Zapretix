@@ -1,0 +1,10 @@
+--new
+
+--filter-tcp=1024-65535
+--ipset=lists/ipset-all.txt
+--ipset-exclude=lists/ipset-exclude.txt
+--ipset-exclude=lists/ipset-exclude-user.txt
+--out-range=-n4
+--payload=all
+--lua-desync=fake:blob=tls_max:tls_mod=rnd,dupsid,sni=ya.ru:tcp_ts=-600000
+--lua-desync=hostfakesplit:blob=fake_default_tls:host=ya.ru:altorder=1:tls_mod=rnd,dupsid,sni=ya.ru:tcp_ts=-600000

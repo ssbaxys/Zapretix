@@ -1,0 +1,9 @@
+--new
+
+--filter-tcp=1024-65535
+--ipset=lists/ipset-all.txt
+--ipset-exclude=lists/ipset-exclude.txt
+--ipset-exclude=lists/ipset-exclude-user.txt
+--out-range=-n3
+--payload=all
+--lua-desync=multisplit:pos=1:seqovl=568:seqovl_pattern=tls_4pda

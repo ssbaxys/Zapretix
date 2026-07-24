@@ -1,0 +1,34 @@
+# Runtime state
+utils/preset-active.txt
+utils/current_preset.txt
+utils/game_filter.enabled
+utils/*.enabled
+lists/*-user.txt
+lists/ipset-all.txt.backup
+
+# Build / packaging
+build/
+dist/
+*.spec
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Engine & binary payloads (fetch with installer/fetch_binaries.ps1; .bin kept local for builds)
+exe/
+bin/*.bin
+bin/*.exe
+bin/*.dll
+bin/*.sys
+*.exe
+*.dll
+*.sys
+
+# IDE / OS
+.vscode/
+.idea/
+*.log
+*.tmp
+Thumbs.db
+Desktop.ini
+.DS_Store

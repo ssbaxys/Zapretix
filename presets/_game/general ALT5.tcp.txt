@@ -1,0 +1,10 @@
+--new
+
+--filter-tcp=1024-65535
+--ipset=lists/ipset-all.txt
+--ipset-exclude=lists/ipset-exclude.txt
+--ipset-exclude=lists/ipset-exclude-user.txt
+--out-range=-n4
+--payload=all
+--lua-desync=syndata
+--lua-desync=multidisorder
