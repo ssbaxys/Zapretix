@@ -76,9 +76,9 @@ def enable_win11_rounded(hwnd: int) -> None:
 class TitleBar(ctk.CTkFrame):
     """Custom chrome: brand + drag + window controls."""
 
-    def __init__(self, master: "App") -> None:
+    def __init__(self, master, app: "App") -> None:
         super().__init__(master, fg_color=X["mist"], corner_radius=0, height=48)
-        self.app = master
+        self.app = app
         self._ox = 0
         self._oy = 0
         self.pack_propagate(False)
@@ -133,7 +133,7 @@ class TitleBar(ctk.CTkFrame):
             hover_color=X["soft"],
             text_color=X["ink_soft"],
             font=ctk.CTkFont(size=14),
-            command=master.minimize_portable,
+            command=app.minimize_portable,
         )
         self.btn_min.pack(side="left", padx=2)
 
@@ -147,7 +147,7 @@ class TitleBar(ctk.CTkFrame):
             hover_color=X["signal_deep"],
             text_color=X["ink_soft"],
             font=ctk.CTkFont(size=13),
-            command=master.destroy,
+            command=app.destroy,
         )
         self.btn_close.pack(side="left", padx=2)
 
@@ -211,7 +211,7 @@ class App(ctk.CTk):
         inner = ctk.CTkFrame(shell, fg_color=X["paper"], corner_radius=0)
         inner.pack(fill="both", expand=True, padx=1, pady=1)
 
-        TitleBar(inner).pack(fill="x")
+        TitleBar(inner, app=self).pack(fill="x")
 
         body = ctk.CTkFrame(inner, fg_color=X["paper"])
         body.pack(fill="both", expand=True, padx=16, pady=14)
